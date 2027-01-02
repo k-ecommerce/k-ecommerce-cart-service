@@ -1,6 +1,6 @@
 # k-ecommerce-cart-service
 
-Sepet mikroservisi. **Java 21 + Spring Boot 3.4.5** ile geliştirilmiştir. Sepet verisi **Redis**'te tutulur; ürün doğrulaması için **Products Service'e senkron REST çağrısı** yapar ve **Kafka** üzerinden checkout/sipariş olaylarını yönetir.
+Sepet mikroservisi. **Java 25 + Spring Boot 3.5.16** ile geliştirilmiştir. Sepet verisi **Redis**'te tutulur; ürün doğrulaması için **Products Service'e senkron REST çağrısı** yapar ve **Kafka** üzerinden checkout/sipariş olaylarını yönetir.
 
 ## Mimarî ve akış
 
@@ -9,7 +9,7 @@ Sepet mikroservisi. **Java 21 + Spring Boot 3.4.5** ile geliştirilmiştir. Sepe
 3. `POST /api/cart/checkout` çağrısında `cart.checked-out` event'i Kafka'ya yayınlanır. Sepet bu aşamada **silinmez**.
 4. Order Service `order.completed` event'i yayınladığında bu servis ilgili kullanıcının sepetini Redis'ten siler.
 
-Kullanıcı kimliği `X-User-Id` header'ından alınır. Bu aşamada API Gateway/Kimlik doğrulama kapsam dışı olduğu için header doğrudan kullanılır; ileride gateway eklendiğinde doğrulanmış JWT'nin `sub` değeri bu header'a yazılabilir. Keycloak `sub` değeri veya `demo-user` gibi herhangi bir string kullanılabilir.
+Kullanıcı kimliği `X-User-Id` header'ından alınır. APISIX gateway'i isteği değiştirmeden yönlendirir; kimlik doğrulama bu servis kapsamında olmadığı için header doğrudan kullanılır. İleride gateway'de JWT doğrulanıp `sub` değeri bu header'a yazılabilir. Keycloak `sub` değeri veya `demo-user` gibi herhangi bir string kullanılabilir.
 
 ## API
 
@@ -157,7 +157,7 @@ TTL `cart.ttl-days` property'si ile 7 gün olarak ayarlanmıştır (`application
 
 ## Derleme ve test
 
-Gereksinimler: JDK 21 (veya Docker). Maven Wrapper dahildir.
+Gereksinimler: JDK 25 (veya Docker). Maven Wrapper dahildir.
 
 ```bash
 # 14 birim testi (CartService, CartStore, CartEventConsumer)
